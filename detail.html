@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Details</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-icon">📊</div>
+                <span>SubTracker</span>
+            </div>
+            <div class="login-section">
+                <div class="login-text">Sign in to sync<br>across devices</div>
+                <div class="login-button">👤</div>
+            </div>
+        </div>
+
+        <div class="detail-page">
+            <button class="back-btn" onclick="window.history.back()">← Back</button>
+
+            <div class="header-box">
+                <div class="logo-big" id="logo"></div>
+                <div class="title" id="name"></div>
+                <div class="price-big" id="price"></div>
+                <div class="annual-cost" id="annual"></div>
+            </div>
+
+            <div class="chart-box">
+                <div class="chart-title">Price History — Last 7 Months</div>
+                <canvas id="chart"></canvas>
+            </div>
+
+            <div class="tables">
+                <div class="table-box">
+                    <div class="table-title">Other Plans from <span id="company1"></span></div>
+                    <div class="table-header">
+                        <span>Plan</span><span>Price</span><span>vs Yours</span>
+                    </div>
+                    <div id="table1"></div>
+                </div>
+                <div class="table-box">
+                    <div class="table-title">Competitor Comparison</div>
+                    <div class="table-header">
+                        <span>Service</span><span>Price</span><span>You Save</span>
+                    </div>
+                    <div id="table2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>
