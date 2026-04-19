@@ -26,10 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let loggedIn = false;
     if (loginBtn) {
         loginBtn.addEventListener('click', () => {
-            loggedIn = !loggedIn;
-            loginText.innerHTML = loggedIn ? 'Welcome back!<br>Sync enabled' : 'Sign in to sync<br>across devices';
-            loginBtn.style.transform = 'scale(1.1)';
-            setTimeout(() => loginBtn.style.transform = 'scale(1)', 150);
+         window.location.href = 'auth.html';
         });
     }
 

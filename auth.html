@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubTracker — Sign In</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="container auth-container">
+
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-icon">📊</div>
+                <span>SubTracker</span>
+            </div>
+        </div>
+
+        <div class="auth-page">
+
+            <div class="auth-tabs">  
+                <button class="auth-tab active" id="tab-login"
+                        onclick="showTab('login')">Sign In</button>
+                <button class="auth-tab" id="tab-signup"
+                        onclick="showTab('signup')">Create Account</button>
+            </div>
+
+            <!-- ── LOGIN PANEL ── -->
+            <div class="auth-panel" id="panel-login">
+                <div class="auth-header">
+                    <div class="auth-icon">👤</div>
+                    <h2>Welcome back</h2>
+                    <p>Sign in to sync your subscriptions across devices</p>
+                </div>
+
+                <div class="auth-fields">
+                    <div class="field-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="you@example.com">
+                    </div>
+                    <div class="field-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <div class="field-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a class="forgot-link" href="#">Forgot password?</a>
+                    </div>
+                </div>
+
+                <button class="auth-btn">Sign In</button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" onclick="showTab('signup')">Create one</a>
+                </p>
+            </div>
+
+            <div class="auth-panel hidden" id="panel-signup">
+                <div class="auth-header">
+                    <div class="auth-icon">✨</div>
+                    <h2>Create your account</h2>
+                    <p>Start tracking and comparing your subscriptions for free</p>
+                </div>
+
+                <div class="auth-fields">
+                    <div class="field-row two-col">
+                        <div class="field-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="Jane">
+                        </div>
+                        <div class="field-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Smith">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="you@example.com">
+                    </div>
+                    <div class="field-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="At least 8 characters">
+                    </div>
+                    <div class="field-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button class="auth-btn" disabled>Create Account</button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="#" onclick="showTab('login')">Sign in</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>                                                  
+        function showTab(tab) {
+            document.getElementById('panel-login').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('panel-signup').classList.toggle('hidden', tab !== 'signup');
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+        }
+    </script>
+</body>
+</html>
