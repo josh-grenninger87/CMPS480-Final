@@ -48,6 +48,8 @@ function buildTrendChart() {
     const ctx = document.getElementById('trend-chart');
     if (!ctx) return;
 
+    ctx.style.maxHeight = '140px';
+
     new Chart(ctx, {
         type: 'line',
         data: {
@@ -71,6 +73,7 @@ function buildTrendChart() {
                 legend: { display: false },
                 tooltip: { callbacks: { label: c => '$' + c.parsed.y.toFixed(2) } }
             },
+            layout: { padding: { bottom: 4 } },
             scales: {
                 y: { ticks: { callback: v => '$' + v }, grid: { color: 'rgba(0,0,0,0.05)' } },
                 x: { grid: { display: false } }

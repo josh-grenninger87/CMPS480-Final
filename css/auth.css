@@ -143,3 +143,15 @@
     font-weight: 600;
     text-decoration: none;
 }
+.back-arrow-btn {
+    background: none;
+    border: none;
+    color: #667eea;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 0 0 40px;
+    margin-top: 16px;
+    display: block;
+}
+.back-arrow-btn:hover { text-decoration: underline; }
