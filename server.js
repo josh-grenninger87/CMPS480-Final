@@ -1,4 +1,4 @@
-﻿const express = require("express");
+const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2");
 
@@ -25,6 +25,7 @@ db.connect((err) => {
     console.error("Database connection failed:", err);
     return;
   }
+
   console.log("Connected to MySQL database");
 });
 
@@ -33,6 +34,73 @@ db.connect((err) => {
 // =========================
 app.get("/", (req, res) => {
   res.sendFile(__dirname + "/index.html");
+});
+
+// =========================
+// Login Route
+// =========================
+app.post("/api/login", (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required" });
+  }
+
+  const sql = `
+    SELECT id, email
+    FROM users
+    WHERE email = ? AND password = ?
+  `;
+
+  db.query(sql, [email, password], (err, results) => {
+    if (err) {
+      console.error("Login error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+
+    if (results.length === 0) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
+
+    res.json({
+      success: true,
+      userId: results[0].id,
+      email: results[0].email
+    });
+  });
+});
+
+// =========================
+// Signup Route
+// =========================
+app.post("/api/signup", (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required" });
+  }
+
+  const sql = `
+    INSERT INTO users (email, password)
+    VALUES (?, ?)
+  `;
+
+  db.query(sql, [email, password], (err, results) => {
+    if (err) {
+      if (err.code === "ER_DUP_ENTRY") {
+        return res.status(409).json({ error: "Email already exists" });
+      }
+
+      console.error("Signup error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+
+    res.json({
+      success: true,
+      userId: results.insertId,
+      email
+    });
+  });
 });
 
 // =========================
@@ -144,7 +212,9 @@ app.get("/api/plans", (req, res) => {
 // Saved Subscriptions
 // =========================
 app.get("/api/saved-subscriptions", (req, res) => {
-  const sql = `
+  const { email } = req.query;
+
+  let sql = `
     SELECT
       id,
       name,
@@ -153,12 +223,21 @@ app.get("/api/saved-subscriptions", (req, res) => {
       renewal_date,
       notes,
       status,
-      created_at
+      created_at,
+      user_email
     FROM subscriptions
-    ORDER BY renewal_date ASC
   `;
 
-  db.query(sql, (err, results) => {
+  const params = [];
+
+  if (email) {
+    sql += ` WHERE user_email = ?`;
+    params.push(email);
+  }
+
+  sql += ` ORDER BY renewal_date ASC`;
+
+  db.query(sql, params, (err, results) => {
     if (err) {
       console.error("Error fetching saved subscriptions:", err);
       return res.status(500).json({ error: "Database error" });
@@ -170,9 +249,6 @@ app.get("/api/saved-subscriptions", (req, res) => {
 
 // =========================
 // Price History for Chart
-// Temporary mock history based on current cost
-// since this professor schema does not show a
-// dedicated price history table
 // =========================
 app.get("/api/subscriptions/:id/prices", (req, res) => {
   const { id } = req.params;
