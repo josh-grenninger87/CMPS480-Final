@@ -9,129 +9,189 @@
 </head>
 <body>
     <div class="container auth-container">
-
         <div class="header">
             <div class="logo-section">
                 <div class="logo-icon">📊</div>
                 <span>SubTracker</span>
             </div>
         </div>
-
+ 
         <div class="auth-page">
-
-        <button class="back-arrow-btn" onclick="window.history.back()">&#8592; Back</button>
-
-            <div class="auth-tabs">  
-                <button class="auth-tab active" id="tab-login"
-                        onclick="showTab('login')">Sign In</button>
-                <button class="auth-tab" id="tab-signup"
-                        onclick="showTab('signup')">Create Account</button>
+            <button class="back-arrow-btn" onclick="window.history.back()">&#8592; Back</button>
+ 
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="showTab('login')">Sign In</button>
+                <button class="auth-tab" id="tab-signup" onclick="showTab('signup')">Create Account</button>
             </div>
-
-            <!-- ── LOGIN PANEL ── -->
+ 
+            <!-- LOGIN PANEL -->
             <div class="auth-panel" id="panel-login">
                 <div class="auth-header">
                     <div class="auth-icon">👤</div>
                     <h2>Welcome back</h2>
                     <p>Sign in to sync your subscriptions across devices</p>
                 </div>
-
                 <div class="auth-fields">
                     <div class="field-group">
                         <label>Email</label>
-                        <input type="email" placeholder="you@example.com">
+                        <input type="email" id="login-email" placeholder="you@example.com">
                     </div>
                     <div class="field-group">
                         <label>Password</label>
-                        <input type="password" placeholder="••••••••">
+                        <input type="password" id="login-password" placeholder="••••••••">
                     </div>
                     <div class="field-row">
-                        <label class="checkbox-label">
-                            <input type="checkbox"> Remember me
-                        </label>
+                        <label class="checkbox-label"><input type="checkbox"> Remember me</label>
                         <a class="forgot-link" href="#">Forgot password?</a>
                     </div>
                 </div>
-
-                <button class="auth-btn" onclick="
-    const t=document.getElementById('signin-toast');
-    t.style.display='block';
-    setTimeout(()=>{ window.history.back(); },1800);
-">Sign In</button>
-
-                <p class="auth-switch">
-                    Don't have an account?
-                    <a href="#" onclick="showTab('signup')">Create one</a>
-                </p>
+                <div id="login-error" style="color:#dc2626;font-size:13px;margin-bottom:12px;display:none;"></div>
+                <button class="auth-btn" onclick="loginUser()">Sign In</button>
+                <p class="auth-switch">Don't have an account? <a href="#" onclick="showTab('signup')">Create one</a></p>
             </div>
-
+ 
+            <!-- SIGNUP PANEL -->
             <div class="auth-panel hidden" id="panel-signup">
                 <div class="auth-header">
                     <div class="auth-icon">✨</div>
                     <h2>Create your account</h2>
                     <p>Start tracking and comparing your subscriptions for free</p>
                 </div>
-
                 <div class="auth-fields">
                     <div class="field-row two-col">
                         <div class="field-group">
                             <label>First Name</label>
-                            <input type="text" placeholder="Jane">
+                            <input type="text" id="signup-first" placeholder="Jane">
                         </div>
                         <div class="field-group">
                             <label>Last Name</label>
-                            <input type="text" placeholder="Smith">
+                            <input type="text" id="signup-last" placeholder="Smith">
                         </div>
                     </div>
                     <div class="field-group">
                         <label>Email</label>
-                        <input type="email" placeholder="you@example.com">
+                        <input type="email" id="signup-email" placeholder="you@example.com">
                     </div>
                     <div class="field-group">
                         <label>Password</label>
-                        <input type="password" placeholder="At least 8 characters">
+                        <input type="password" id="signup-password" placeholder="At least 6 characters">
                     </div>
                     <div class="field-group">
                         <label>Confirm Password</label>
-                        <input type="password" placeholder="••••••••">
+                        <input type="password" id="signup-confirm" placeholder="••••••••">
                     </div>
                     <label class="checkbox-label">
-                        <input type="checkbox">
+                        <input type="checkbox" id="terms-check">
                         I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
                     </label>
                 </div>
-
-                <button class="auth-btn" disabled>Create Account</button>
-
-                <p class="auth-switch">
-                    Already have an account?
-                    <a href="#" onclick="showTab('login')">Sign in</a>
-                </p>
+                <div id="signup-error" style="color:#dc2626;font-size:13px;margin-bottom:12px;display:none;"></div>
+                <button class="auth-btn" onclick="signupUser()">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="showTab('login')">Sign in</a></p>
             </div>
-
         </div>
     </div>
-
-    <script>                                                  
+ 
+    <div id="toast" style="display:none; position:fixed; bottom:32px; left:50%; transform:translateX(-50%);
+        background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:14px 28px;
+        border-radius:12px; font-weight:600; font-size:14px;
+        box-shadow:0 6px 20px rgba(102,126,234,0.4); z-index:9999;">✅ Signed in successfully!</div>
+ 
+    <script>
         function showTab(tab) {
             document.getElementById('panel-login').classList.toggle('hidden', tab !== 'login');
             document.getElementById('panel-signup').classList.toggle('hidden', tab !== 'signup');
             document.getElementById('tab-login').classList.toggle('active', tab === 'login');
             document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
         }
+ 
+        async function loginUser() {
+            const email    = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            const errEl    = document.getElementById('login-error');
+            errEl.style.display = 'none';
+ 
+            if (!email || !password) {
+                errEl.textContent = 'Please enter your email and password.';
+                errEl.style.display = 'block';
+                return;
+            }
+ 
+            try {
+                const res  = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+ 
+                if (!res.ok) {
+                    errEl.textContent = data.error || 'Invalid email or password.';
+                    errEl.style.display = 'block';
+                    return;
+                }
+ 
+                localStorage.setItem('loggedInUser', data.email);
+                document.getElementById('toast').style.display = 'block';
+                setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+            } catch (err) {
+                errEl.textContent = 'Could not connect to the server.';
+                errEl.style.display = 'block';
+            }
+        }
+ 
+        async function signupUser() {
+            const email    = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            const confirm  = document.getElementById('signup-confirm').value.trim();
+            const terms    = document.getElementById('terms-check').checked;
+            const errEl    = document.getElementById('signup-error');
+            errEl.style.display = 'none';
+ 
+            if (!email || !password || !confirm) {
+                errEl.textContent = 'Please fill in all fields.';
+                errEl.style.display = 'block';
+                return;
+            }
+            if (password !== confirm) {
+                errEl.textContent = 'Passwords do not match.';
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!terms) {
+                errEl.textContent = 'Please agree to the Terms and Privacy Policy.';
+                errEl.style.display = 'block';
+                return;
+            }
+ 
+            try {
+                const res  = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+ 
+                if (res.status === 409) {
+                    errEl.textContent = 'That email already exists. Try signing in instead.';
+                    errEl.style.display = 'block';
+                    return;
+                }
+                if (!res.ok) {
+                    errEl.textContent = data.error || 'Could not create account.';
+                    errEl.style.display = 'block';
+                    return;
+                }
+ 
+                localStorage.setItem('loggedInUser', data.email);
+                document.getElementById('toast').style.display = 'block';
+                setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+            } catch (err) {
+                errEl.textContent = 'Could not connect to the server.';
+                errEl.style.display = 'block';
+            }
+        }
     </script>
-    <div id="signin-toast" style="
-    display:none; position:fixed; bottom:32px; left:50%; transform:translateX(-50%);
-    background:linear-gradient(135deg,#667eea,#764ba2); color:white;
-    padding:14px 28px; border-radius:12px; font-weight:600; font-size:14px;
-    box-shadow:0 6px 20px rgba(102,126,234,0.4); z-index:9999;
-    animation:fadeSlideUp 0.3s ease;">✅ Signed in successfully!</div>
-
-<style>
-@keyframes fadeSlideUp {
-    from { opacity:0; transform:translateX(-50%) translateY(12px); }
-    to   { opacity:1; transform:translateX(-50%) translateY(0); }
-}
-</style>
 </body>
 </html>
+ 
