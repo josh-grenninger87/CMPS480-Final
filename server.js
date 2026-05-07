@@ -40,11 +40,13 @@ app.get("/", (req, res) => {
 // Login Route
 // =========================
 app.post("/api/login", (req, res) => {
-  const { email, password } = req.body;
+  let { email, password } = req.body;
 
   if (!email || !password) {
     return res.status(400).json({ error: "Email and password are required" });
   }
+
+  email = email.trim().toLowerCase();
 
   const sql = `
     SELECT id, email
@@ -74,11 +76,13 @@ app.post("/api/login", (req, res) => {
 // Signup Route
 // =========================
 app.post("/api/signup", (req, res) => {
-  const { email, password } = req.body;
+  let { email, password } = req.body;
 
   if (!email || !password) {
     return res.status(400).json({ error: "Email and password are required" });
   }
+
+  email = email.trim().toLowerCase();
 
   const sql = `
     INSERT INTO users (email, password)
@@ -210,11 +214,18 @@ app.get("/api/plans", (req, res) => {
 
 // =========================
 // Saved Subscriptions
+// Filters subscriptions by logged-in user's email
 // =========================
 app.get("/api/saved-subscriptions", (req, res) => {
-  const { email } = req.query;
+  let { email } = req.query;
 
-  let sql = `
+  if (!email) {
+    return res.json([]);
+  }
+
+  email = email.trim().toLowerCase();
+
+  const sql = `
     SELECT
       id,
       name,
@@ -226,24 +237,79 @@ app.get("/api/saved-subscriptions", (req, res) => {
       created_at,
       user_email
     FROM subscriptions
+    WHERE user_email = ?
+    ORDER BY renewal_date ASC
   `;
 
-  const params = [];
-
-  if (email) {
-    sql += ` WHERE user_email = ?`;
-    params.push(email);
-  }
-
-  sql += ` ORDER BY renewal_date ASC`;
-
-  db.query(sql, params, (err, results) => {
+  db.query(sql, [email], (err, results) => {
     if (err) {
       console.error("Error fetching saved subscriptions:", err);
       return res.status(500).json({ error: "Database error" });
     }
 
     res.json(results);
+  });
+});
+
+// =========================
+// Add Saved Subscription
+// Adds selected subscription to logged-in user's account
+// =========================
+app.post("/api/saved-subscriptions", (req, res) => {
+  let { email, name, cost, category, notes } = req.body;
+
+  if (!email || !name || !cost) {
+    return res.status(400).json({ error: "Missing required fields" });
+  }
+
+  email = email.trim().toLowerCase();
+
+  const sql = `
+    INSERT INTO subscriptions
+      (name, cost, category, renewal_date, notes, status, user_email)
+    VALUES
+      (?, ?, ?, CURDATE(), ?, 'active', ?)
+  `;
+
+  db.query(sql, [name, cost, category || "other", notes || "", email], (err, results) => {
+    if (err) {
+      console.error("Error adding subscription:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+
+    res.json({
+      success: true,
+      id: results.insertId
+    });
+  });
+});
+
+// =========================
+// Delete Saved Subscription
+// Deletes one saved subscription for the logged-in user's email
+// =========================
+app.delete("/api/saved-subscriptions/:id", (req, res) => {
+  const { id } = req.params;
+  let { email } = req.query;
+
+  if (!id || !email) {
+    return res.status(400).json({ error: "Missing subscription id or email" });
+  }
+
+  email = email.trim().toLowerCase();
+
+  const sql = `
+    DELETE FROM subscriptions
+    WHERE id = ? AND user_email = ?
+  `;
+
+  db.query(sql, [id, email], (err, results) => {
+    if (err) {
+      console.error("Error deleting subscription:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+
+    res.json({ success: true });
   });
 });
 

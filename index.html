@@ -15,20 +15,19 @@
             </div>
             <div class="login-section">
                 <div class="login-text">Sign in to sync<br>across devices</div>
-                <div class="login-button" id="login-button" onclick="window.location.href='auth.html'">👤</div>
+                <div class="login-button" id="login-button">👤</div>
             </div>
         </div>
 
-        <!-- ANALYTICS SUMMARY BAR -->
         <div class="analytics-bar">
             <div class="analytics-card">
                 <div class="analytics-label">Monthly Spend</div>
-                <div class="analytics-value">$102.46</div>
-                <div class="analytics-sub">4 active subscriptions</div>
+                <div class="analytics-value" id="monthly-spend">$0.00</div>
+                <div class="analytics-sub" id="active-count">0 active subscriptions</div>
             </div>
             <div class="analytics-card">
                 <div class="analytics-label">Annual Cost</div>
-                <div class="analytics-value">$1,229.52</div>
+                <div class="analytics-value" id="annual-cost">$0.00</div>
                 <div class="analytics-sub">Projected this year</div>
             </div>
             <div class="analytics-card alert-card">
@@ -37,13 +36,12 @@
                 <div class="analytics-sub">Netflix +$3 · YouTube +$5</div>
             </div>
             <div class="analytics-card">
-                <div class="analytics-label">Potential Savings</div>
-                <div class="analytics-value savings-val">$18.50/mo</div>
-                <div class="analytics-sub">By switching plans</div>
+                <div class="analytics-label">Average Cost</div>
+                <div class="analytics-value savings-val" id="average-cost">$0.00/mo</div>
+                <div class="analytics-sub">Average per active subscription</div>
             </div>
         </div>
 
-        <!-- SPENDING TREND CHART -->
         <div class="trend-section">
             <div class="section-header">
                 <div class="section-icon">📈</div>
@@ -55,7 +53,6 @@
         <div class="main-content">
             <div class="left-column">
 
-                <!-- PRICE ALERTS -->
                 <div class="section">
                     <div class="section-header">
                         <div class="section-icon">🔔</div>
@@ -74,6 +71,7 @@
                                 <div class="alert-pct">+24%</div>
                             </div>
                         </div>
+
                         <div class="alert-item alert-increase" data-sub-name="YouTube Premium" data-company="YouTube" data-logo="▶" data-price="13.99">
                             <div class="alert-icon-sm">▶</div>
                             <div class="alert-info">
@@ -85,6 +83,7 @@
                                 <div class="alert-pct">+28%</div>
                             </div>
                         </div>
+
                         <div class="alert-item alert-decrease" data-sub-name="Disney+" data-company="Disney" data-logo="D+" data-price="7.99">
                             <div class="alert-icon-sm">D+</div>
                             <div class="alert-info">
@@ -99,7 +98,6 @@
                     </div>
                 </div>
 
-                <!-- POPULAR SUBSCRIPTIONS -->
                 <div class="section">
                     <div class="section-header">
                         <div class="section-icon">⭐</div>
@@ -112,30 +110,35 @@
                             <div class="product-price">$15.49/mo</div>
                             <div class="price-trend trend-up">▲ +$3</div>
                         </div>
+
                         <div class="product-card" data-sub-name="Spotify Premium" data-company="Spotify" data-logo="♪" data-price="10.99">
                             <div class="product-icon">♪</div>
                             <div class="product-name">Spotify</div>
                             <div class="product-price">$10.99/mo</div>
                             <div class="price-trend trend-flat">● Stable</div>
                         </div>
+
                         <div class="product-card" data-sub-name="Apple Music" data-company="Apple" data-logo="🎵" data-price="10.99">
                             <div class="product-icon">🎵</div>
                             <div class="product-name">Apple Music</div>
                             <div class="product-price">$10.99/mo</div>
                             <div class="price-trend trend-flat">● Stable</div>
                         </div>
+
                         <div class="product-card" data-sub-name="YouTube Premium" data-company="YouTube" data-logo="▶" data-price="13.99">
                             <div class="product-icon">▶</div>
                             <div class="product-name">YouTube Premium</div>
                             <div class="product-price">$13.99/mo</div>
                             <div class="price-trend trend-up">▲ +$5</div>
                         </div>
+
                         <div class="product-card" data-sub-name="Disney+" data-company="Disney" data-logo="D+" data-price="7.99">
                             <div class="product-icon">D+</div>
                             <div class="product-name">Disney+</div>
                             <div class="product-price">$7.99/mo</div>
                             <div class="price-trend trend-down">▼ -$2</div>
                         </div>
+
                         <div class="product-card" data-sub-name="HBO Max" data-company="HBO" data-logo="HBO" data-price="15.99">
                             <div class="product-icon">HBO</div>
                             <div class="product-name">HBO Max</div>
@@ -145,57 +148,21 @@
                     </div>
                 </div>
 
-                <!-- YOUR SUBSCRIPTIONS -->
                 <div class="section">
                     <div class="section-header">
                         <div class="section-icon">💾</div>
                         <div class="section-title">Your Saved Subscriptions</div>
                     </div>
                     <div class="prescription-list">
-                        <div class="prescription-item" data-sub-name="Netflix Premium" data-company="Netflix" data-logo="N" data-price="15.49">
+                        <div class="prescription-item">
                             <div class="prescription-info">
-                                <div class="prescription-name">Netflix Premium</div>
-                                <div class="prescription-details">4 screens • Ultra HD • Next bill: Feb 15</div>
-                            </div>
-                            <div class="prescription-right">
-                                <span class="change-pill change-up">▲ +$3.00</span>
-                                <div class="prescription-badge">$15.49</div>
-                            </div>
-                        </div>
-                        <div class="prescription-item" data-sub-name="Spotify Family" data-company="Spotify" data-logo="♪" data-price="16.99">
-                            <div class="prescription-info">
-                                <div class="prescription-name">Spotify Family</div>
-                                <div class="prescription-details">6 accounts • Next bill: Feb 20</div>
-                            </div>
-                            <div class="prescription-right">
-                                <span class="change-pill change-flat">● Stable</span>
-                                <div class="prescription-badge">$16.99</div>
-                            </div>
-                        </div>
-                        <div class="prescription-item" data-sub-name="Amazon Prime" data-company="Amazon" data-logo="📦" data-price="14.99">
-                            <div class="prescription-info">
-                                <div class="prescription-name">Amazon Prime</div>
-                                <div class="prescription-details">Free shipping • Video • Next bill: Mar 5</div>
-                            </div>
-                            <div class="prescription-right">
-                                <span class="change-pill change-flat">● Stable</span>
-                                <div class="prescription-badge">$14.99</div>
-                            </div>
-                        </div>
-                        <div class="prescription-item" data-sub-name="Adobe Creative Cloud" data-company="Adobe" data-logo="Ps" data-price="54.99">
-                            <div class="prescription-info">
-                                <div class="prescription-name">Adobe Creative Cloud</div>
-                                <div class="prescription-details">All apps • Next bill: Feb 28</div>
-                            </div>
-                            <div class="prescription-right">
-                                <span class="change-pill change-flat">● Stable</span>
-                                <div class="prescription-badge">$54.99</div>
+                                <div class="prescription-name">Loading subscriptions...</div>
+                                <div class="prescription-details">Sign in to view your saved subscriptions.</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- BROWSE BY CATEGORY -->
                 <div class="section">
                     <div class="section-header">
                         <div class="section-icon">🔍</div>
@@ -212,10 +179,7 @@
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN -->
             <div class="right-column">
-
-                <!-- COMPETITOR COMPARISON -->
                 <div class="section">
                     <div class="section-header">
                         <div class="section-icon">⚖️</div>
@@ -237,6 +201,7 @@
                                 <span>Netflix Premium (yours)</span><span>$15.49/mo</span>
                             </div>
                         </div>
+
                         <div class="compare-group">
                             <div class="compare-group-label">Music</div>
                             <div class="compare-row best" data-sub-name="YouTube Music" data-company="YouTube" data-logo="▶" data-price="9.99">
@@ -252,7 +217,6 @@
                     </div>
                 </div>
 
-                <!-- NEWS FEED -->
                 <div class="section">
                     <div class="section-header">
                         <div class="section-icon">📰</div>
@@ -264,21 +228,25 @@
                             <div class="news-title-text">Netflix raises prices for Premium plan</div>
                             <div class="news-meta"><span>2 days ago</span><span class="price-change up">+$3.00</span></div>
                         </div>
+
                         <div class="news-item" data-sub-name="Spotify Premium" data-company="Spotify" data-logo="♪" data-price="10.99">
                             <span class="news-tag">New Feature</span>
                             <div class="news-title-text">Spotify launches AI DJ for personalized playlists</div>
                             <div class="news-meta"><span>5 days ago</span></div>
                         </div>
+
                         <div class="news-item" data-sub-name="Disney+" data-company="Disney" data-logo="D+" data-price="7.99">
                             <span class="news-tag price-decrease">Price Drop</span>
                             <div class="news-title-text">Disney+ Bundle now $2 cheaper with annual plan</div>
                             <div class="news-meta"><span>1 week ago</span><span class="price-change down">-$2.00</span></div>
                         </div>
+
                         <div class="news-item" data-sub-name="Apple Music" data-company="Apple" data-logo="🎵" data-price="10.99">
                             <span class="news-tag">Partnership</span>
                             <div class="news-title-text">Apple Music partners with select gyms for free access</div>
                             <div class="news-meta"><span>1 week ago</span></div>
                         </div>
+
                         <div class="news-item" data-sub-name="YouTube Premium" data-company="YouTube" data-logo="▶" data-price="13.99">
                             <span class="news-tag price-increase">Price Increase</span>
                             <div class="news-title-text">YouTube Premium family plan increases to $22.99</div>
